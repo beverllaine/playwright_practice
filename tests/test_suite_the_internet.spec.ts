@@ -1,5 +1,5 @@
 import {test} from '@playwright/test';
-import { ABTest } from '../page-objects/ab_test';
+import { ABTest } from '../page-objects/the_internet/ab_test';
 import { AccessibilityIssues } from '../page-objects/the_internet/accessiblity_issues';
 import { AddRemoveElement } from '../page-objects/the_internet/add_remove_element';
 import { AdvancedIframes } from '../page-objects/the_internet/advanced_iframes';
