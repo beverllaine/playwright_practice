@@ -3,6 +3,7 @@ import { ABTest } from '../page-objects/ab_test';
 import { AccessibilityIssues } from '../page-objects/accessiblity_issues';
 import { AddRemoveElement } from '../page-objects/add_remove_element';
 import { AdvancedIframes } from '../page-objects/advanced_iframes';
+import { ShadowdomAdvanced } from '../page-objects/shadowdom_advanced';
 
 test('AB Testing', async({ page }) =>{
     const instance_abtest = new ABTest(page);
@@ -38,4 +39,15 @@ test('Advanced Iframes', async ({ page }) =>{
     await instance_advancediframes.clickFrameSandboxInTextbox();
     await instance_advancediframes.verifyButtonFrameSanboxInTextbox();
     await instance_advancediframes.resetInputText();
+})
+
+test('Shadowdom Advanced', async ({ page }) =>{
+    const instance_shadowdomadvanced = new ShadowdomAdvanced(page);
+    await instance_shadowdomadvanced.visit();
+    //await instance_shadowdomadvanced.addInitScript();
+    await instance_shadowdomadvanced.verifyPageContent();
+    await instance_shadowdomadvanced.clickNestedShadowdomButton();
+    await instance_shadowdomadvanced.verifySuccessTextInNestedShadowRoots();
+    await instance_shadowdomadvanced.clickStarButton();
+    await instance_shadowdomadvanced.verifySuccessTextInStarButton();
 })
