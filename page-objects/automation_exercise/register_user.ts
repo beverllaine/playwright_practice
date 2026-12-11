@@ -25,7 +25,11 @@ export class RegisterUser{
     readonly signupMobileNumber: Locator;
     readonly signupCreateAccountButton: Locator;
     readonly signupPassword: Locator;
-    readonly accountCreatedContinueButton: Locator;
+    readonly ContinueButton: Locator;
+    readonly loginAsText: Locator;
+    readonly loginDeleteAccount: Locator;
+    readonly logoutButton : Locator;
+    readonly successAccountDeleted: Locator;
 
 
     constructor (page : Page){
@@ -55,8 +59,12 @@ export class RegisterUser{
         this.signupZipcode = page.locator('#zipcode');
         this.signupMobileNumber = page.getByRole('textbox', { name: 'Mobile Number *' })
         this.signupCreateAccountButton = page.getByRole('button', { name: 'Create Account' });
-        this.accountCreatedContinueButton = page.getByRole('link', { name: 'Continue' });
+        this.ContinueButton = page.getByRole('link', { name: 'Continue' });
 
+        this.loginAsText = page.getByText('Logged in as');
+        this.loginDeleteAccount = page.getByRole('link', { name: /Delete Account/i });
+        this.logoutButton=  page.getByRole('link', { name: /Logout/i })
+        this.successAccountDeleted = page.getByText('Account Deleted!');
     }
 
     async visit(){
@@ -114,7 +122,6 @@ export class RegisterUser{
         await this.signupCity.fill('Manila');
         await this.signupZipcode.fill('1000');
         await this.signupMobileNumber.fill('09123456789');
-        await this.signupMobileNumber.fill('09123456789');
     }
 
     async clickCreateAccountButton(){
@@ -126,13 +133,23 @@ export class RegisterUser{
         await expect(this.page).toHaveURL(/account_created/);
     }
 
-    async clickAccountCreatedContinueButton(){
-        await this.accountCreatedContinueButton.click();
+    async clickContinueButton(){
+        await this.ContinueButton.click();
     }
 
-    async verifyLoginAsUsernameVisibility(){
-        await this.page.waitForTimeout(1000);
+    async verifyLoginAsUsernameVisibility(signupName: string){
+        await expect(this.loginAsText).toContainText(signupName);
+        await expect(this.loginDeleteAccount).toBeVisible();
+        await expect(this.logoutButton).toBeVisible();
     }
-
     
+    async clickLoginDeleteButton(){
+        await this.loginDeleteAccount.click();
+    }
+
+    async verifySuccessAccountDeleted(){
+        await expect(this.successAccountDeleted).toBeVisible();
+        this.clickContinueButton();
+    }
+ 
 }

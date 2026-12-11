@@ -15,8 +15,9 @@ test.describe('Test Suite Automatio Exercise', async ()=>{
         await registerUser.fillSignupDetails();
         await registerUser.clickCreateAccountButton();
         await registerUser.verifySuccessAccountCreated();
-        await registerUser.clickAccountCreatedContinueButton();
-        await registerUser.verifyLoginAsUsernameVisibility();
-
+        await registerUser.clickContinueButton();
+        await registerUser.verifyLoginAsUsernameVisibility(uniqueSignupCredential.signupName);
+        await registerUser.clickLoginDeleteButton();
+        await registerUser.verifySuccessAccountDeleted();
     });
 });
