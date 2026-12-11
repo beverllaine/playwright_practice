@@ -5,6 +5,9 @@ import {AccessibilityIssues} from '../page-objects/the_internet/accessiblity_iss
 import { AddRemoveElement } from '../page-objects/the_internet/add_remove_element';
 import { AdvancedIframes } from '../page-objects/the_internet/advanced_iframes';
 import { ShadowdomAdvanced } from '../page-objects/the_internet/shadowdom_advanced';
+import { LoginUser } from '../page-objects/automation_exercise/login_user'
+import {Home} from '../page-objects/automation_exercise/home'
+import { NavMenus } from '../page-objects/automation_exercise/navmenus';
 
 
 type MyFixture ={
@@ -14,10 +17,16 @@ type MyFixture ={
     addRemoveElement: AddRemoveElement;
     advancedIframes: AdvancedIframes;
     shadowdomAdvanced: ShadowdomAdvanced;
+    loginUser: LoginUser;
+    home:Home;
+    navmenus: NavMenus;
+};
+
+type MyWorkerFixture ={
     uniqueSignupCredential: {signupName: string ; signupEmail: string};
 };
 
-export const test = base.extend<MyFixture>({
+export const test = base.extend<MyFixture,MyWorkerFixture >({
     registerUser : async({ page }, use) =>{
         const registerUser = new RegisterUser(page);
         await use(registerUser);
@@ -42,13 +51,25 @@ export const test = base.extend<MyFixture>({
         const shadowdomAdvanced = new ShadowdomAdvanced(page);
         await use(shadowdomAdvanced);
     },
-    uniqueSignupCredential: async ({}, use) => {
-        const someDate = Date.now();
-        await use({ signupName: `Dubee_${someDate}`,
-            signupEmail: `Dubee_${someDate}@email.com`
-         });
+    loginUser: async({ page }, use)=>{
+        const loginUser = new LoginUser(page);
+        await use(loginUser);
     },
-
+    home: async({page}, use)=>{
+        const home = new Home(page);
+        await use(home);
+    },
+    navmenus : async({ page }, use)=>{
+        const navmenus = new NavMenus(page);
+        await use(navmenus);
+    },
+    uniqueSignupCredential : [async({}, use )=>{
+        const someDate = Date.now();
+        await use({signupName : `dubee${someDate}`,
+           signupEmail: `dubee${someDate}@email.com` 
+        });
+    }, 
+    {scope: 'worker'}],
 
 
 });
