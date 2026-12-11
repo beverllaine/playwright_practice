@@ -3,13 +3,13 @@ import { test } from '../fixtures/pom_fixture';
 
 test.describe('Test Suite Automatio Exercise', async ()=>{
 
-    test('Register User', async({ registerUser })=>{
+    test('Register User', async({ registerUser, uniqueSignupCredential })=>{
         await registerUser.visit();
         await registerUser.verifyNavMenus();
         await registerUser.verifyHomeHeader();
         await registerUser.clickSignUpLogin();
         await registerUser.verifyNewUserSignUpVisibility();
-        await registerUser.enterRegisterNameAndPassword();
+        await registerUser.enterRegisterNameAndPassword(uniqueSignupCredential.signupName, uniqueSignupCredential.signupEmail);
         await registerUser.clickSignUpButton();
         await registerUser.verifyEnterAccountInformationVisibility();
         await registerUser.fillSignupDetails();

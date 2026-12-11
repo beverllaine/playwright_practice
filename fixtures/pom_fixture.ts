@@ -13,7 +13,8 @@ type MyFixture ={
     accessibilityIssues : AccessibilityIssues;
     addRemoveElement: AddRemoveElement;
     advancedIframes: AdvancedIframes;
-    shadowdomAdvanced: ShadowdomAdvanced
+    shadowdomAdvanced: ShadowdomAdvanced;
+    uniqueSignupCredential: {signupName: string ; signupEmail: string};
 };
 
 export const test = base.extend<MyFixture>({
@@ -40,6 +41,12 @@ export const test = base.extend<MyFixture>({
     shadowdomAdvanced : async ({ page }, use) =>{
         const shadowdomAdvanced = new ShadowdomAdvanced(page);
         await use(shadowdomAdvanced);
+    },
+    uniqueSignupCredential: async ({}, use) => {
+        const someDate = Date.now();
+        await use({ signupName: `Dubee_${someDate}`,
+            signupEmail: `Dubee_${someDate}@email.com`
+         });
     },
 
 

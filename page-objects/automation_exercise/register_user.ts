@@ -82,9 +82,9 @@ export class RegisterUser{
         await expect(this.page).toHaveTitle('Automation Exercise - Signup / Login');
     }
 
-    async enterRegisterNameAndPassword(){
-        await this.signupName.fill('dubee');
-        await this.signupEmail.fill('dubee@email.com');
+    async enterRegisterNameAndPassword(signupName : string, signupEmail: string){
+        await this.signupName.fill(signupName);
+        await this.signupEmail.fill(signupEmail);
     }
 
     async clickSignUpButton(){
@@ -92,7 +92,7 @@ export class RegisterUser{
     }
 
     async verifyEnterAccountInformationVisibility(){
-        await expect(this.page).toHaveTitle('Automation Exercise - Signup / Login');
+        await expect(this.page).toHaveTitle('Automation Exercise - Signup');
         await expect(this.page).toHaveURL(/signup/)
         const fillDetailsList = [this.signupFirstName, this.signupLastName, 
             this.signupCompany, this.signupAddress, this.signupAddress2,
@@ -122,7 +122,7 @@ export class RegisterUser{
     }
 
     async verifySuccessAccountCreated(){
-        await expect(this.page).toHaveTitle('ACCOUNT CREATED!');
+        await expect(this.page).toHaveTitle('Automation Exercise - Account Created');
         await expect(this.page).toHaveURL(/account_created/);
     }
 
