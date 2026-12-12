@@ -1,7 +1,7 @@
 import { test } from '../fixtures/sauce_demo_fixtures';
 import loginData from '../test-data/loginDataWithRanStatus.json';
 
-test.describe('Login Tests', () => {
+test.describe('Login Tests In JSON', () => {
     
     loginData.forEach((data) => {
 

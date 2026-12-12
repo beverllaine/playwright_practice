@@ -3,7 +3,7 @@ import { test } from '../fixtures/sauce_demo_fixtures';
 import { readCSV } from '../utils/csvReader';
 
 
-test.describe('Login Tests', () => {
+test.describe('Login Tests In CSV', () => {
 
     const loginData = readCSV('test-data/loginData.csv');
     loginData.forEach((data:any) => {
