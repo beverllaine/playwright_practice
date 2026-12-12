@@ -12,6 +12,7 @@
     "@types/node": "^26.6.12"
   },
   "dependencies": {
+    "csv-parse": "^7.0.3",
     "typescript": "^7.0.2"
   }
 }
