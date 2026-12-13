@@ -1,6 +1,7 @@
 import { test } from '../fixtures/pom_fixture';
 import loginFromAutomationExer from '../test-data/loginAutomationExerciseCredential.json';
 import registerUserData from '../test-data/registerAutomationExercise.json';
+import contactusData from '../test-data/contactUsDetails.json';
 
 test.describe('Test Suite Automation Exercise', () => {
 
@@ -9,7 +10,7 @@ test.describe('Test Suite Automation Exercise', () => {
     test('Register User', async ({ home, navmenus, loginUser, registerUser, uniqueSignupCredential }) => {
         await home.visit();
         await navmenus.verifyNavMenus();
-        await home.verifyHomeHeader();
+        await home.verifyHomeCarousel();
         await navmenus.clickNavSignUpLogin();
         await registerUser.verifyNewUserSignUpVisibility();
         await registerUser.enterRegisterNameAndPassword(uniqueSignupCredential.signupName, uniqueSignupCredential.signupEmail);
@@ -32,7 +33,7 @@ test.describe('Test Suite Automation Exercise', () => {
     test('Login User', async ({ home, navmenus, loginUser, registerUser, uniqueSignupCredential }) => {
         await home.visit();
         await navmenus.verifyNavMenus();
-        await home.verifyHomeHeader();
+        await home.verifyHomeCarousel();
         await navmenus.clickNavSignUpLogin();
         await registerUser.verifyNewUserSignUpVisibility();
         await loginUser.enterLoginCredentials(uniqueSignupCredential.signupEmail, 'DubeePassword');
@@ -47,7 +48,7 @@ test.describe('Test Suite Automation Exercise', () => {
     test(`Login User - ${loginFromAutomationExer.validCredential.username}`, async ({ home, navmenus, loginUser, registerUser }) => {
         await home.visit();
         await navmenus.verifyNavMenus();
-        await home.verifyHomeHeader();
+        await home.verifyHomeCarousel();
         await navmenus.clickNavSignUpLogin();
         await registerUser.verifyNewUserSignUpVisibility();
         await loginUser.enterLoginCredentials(loginFromAutomationExer.validCredential.email, loginFromAutomationExer.validCredential.password);
@@ -59,22 +60,38 @@ test.describe('Test Suite Automation Exercise', () => {
     test(`Login User - ${loginFromAutomationExer.invalidCredential.username}`, async ({ home, navmenus, loginUser, registerUser }) => {
         await home.visit();
         await navmenus.verifyNavMenus();
-        await home.verifyHomeHeader();
+        await home.verifyHomeCarousel();
         await navmenus.clickNavSignUpLogin();
         await registerUser.verifyNewUserSignUpVisibility();
         await loginUser.enterLoginCredentials(loginFromAutomationExer.invalidCredential.email, loginFromAutomationExer.invalidCredential.password);
         await loginUser.clickLoginButton();
         await loginUser.verifyErrorInLogin();
-    })
+    });
 
     test('TC5: Register User with Existing Email', async ({ home, navmenus, registerUser, uniqueSignupCredential }) => {
         await home.visit();
         await navmenus.verifyNavMenus();
-        await home.verifyHomeHeader();
+        await home.verifyHomeCarousel();
         await navmenus.clickNavSignUpLogin();
         await registerUser.verifyNewUserSignUpVisibility();
         await registerUser.enterRegisterNameAndPassword(uniqueSignupCredential.signupName, loginFromAutomationExer.validCredential.email);
         await registerUser.clickSignUpButton();
         await registerUser.verifyEmailAddressAlreadyExist();
-    })
+    });
+
+    test('TC6: Contact Us Form', async ({ home, navmenus, contactus })=>{
+        await home.visit();
+        await navmenus.verifyNavMenus();
+        await home.verifyHomeCarousel();
+        await navmenus.clickContactUsButton();
+        await contactus.verifyGetInTouchVisibility();
+        await contactus.fillContactUsForm(contactusData.name, contactusData.email, contactusData.subject, contactusData.message);
+        await contactus.clickUploadFileButton();
+        await contactus.clickSubmitButton();
+        await contactus.pressOKInDialogAlert();
+        await contactus.verifySuccessMessage();
+        await contactus.clickContactusHomeButton();
+        await home.verifyHomeCarousel();
+    });
+
 });

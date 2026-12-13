@@ -1,7 +1,7 @@
-import { expect,Locator, Page } from "@playwright/test";
+import { expect, Locator, Page } from "@playwright/test";
 
-export class NavMenus{
-    readonly page: Page ;
+export class NavMenus {
+    readonly page: Page;
     readonly navHome: Locator;
     readonly navProducts: Locator;
     readonly navCart: Locator;
@@ -14,7 +14,7 @@ export class NavMenus{
     readonly deleteAccountButton: Locator;
 
 
-    constructor(page : Page){
+    constructor(page: Page) {
         this.page = page;
         this.navHome = page.getByRole('link', { name: /Home/i });
         this.navProducts = page.getByRole('link', { name: /Products/i });
@@ -25,23 +25,27 @@ export class NavMenus{
         this.navVideoTutorials = page.getByRole('link', { name: /Video Tutorials/i });
         this.navContactUs = page.getByRole('link', { name: /Contact Us/i });
 
-        this.logoutButton=  page.getByRole('link', { name: /Logout/i })
+        this.logoutButton = page.getByRole('link', { name: /Logout/i })
         this.deleteAccountButton = page.getByRole('link', { name: /Delete Account/i });
 
     }
 
-    async verifyNavMenus(){
-        const navList = [this.navHome, this.navProducts, this.navCart, this.navSignUpLogin, this.navTestCases, this.navApiTesting,this.navVideoTutorials, this.navContactUs];
-        for(const index of navList){
+    async verifyNavMenus() {
+        const navList = [this.navHome, this.navProducts, this.navCart, this.navSignUpLogin, this.navTestCases, this.navApiTesting, this.navVideoTutorials, this.navContactUs];
+        for (const index of navList) {
             await expect(index).toBeVisible();
         }
     }
 
-    async clickNavSignUpLogin(){
+    async clickNavSignUpLogin() {
         await this.navSignUpLogin.click();
     }
 
-    async clickDeleteButton(){
+    async clickDeleteButton() {
         await this.deleteAccountButton.click();
+    }
+
+    async clickContactUsButton() {
+        await this.navContactUs.click();
     }
 }
