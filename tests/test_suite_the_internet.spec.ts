@@ -1,6 +1,6 @@
 import {test} from '../fixtures/pom_fixture';
 
-test.describe('The Internet', { tag :'@smoke' }, () => {
+test.describe('The Internet', () => {
 
     test('AB Testing', async({ abTest }) =>{
         await abTest.visit();
