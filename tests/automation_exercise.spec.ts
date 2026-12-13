@@ -1,7 +1,7 @@
 import { test } from '../fixtures/pom_fixture';
 import loginFromAutomationExer from '../test-data/loginAutomationExerciseCredential.json';
 
-test.describe('Test Suite Automatio Exercise', ()=>{
+test.describe('Test Suite Automation Exercise', ()=>{
 
     test.describe.configure({mode:'serial'});
 
@@ -48,5 +48,16 @@ test.describe('Test Suite Automatio Exercise', ()=>{
         await loginUser.clickLoginButton();
         await loginUser.verifySuccessLogin(loginFromAutomationExer.validCredential.username);
         await loginUser.clickLogoutButton();
+    });
+    
+    test(`Login User - ${loginFromAutomationExer.invalidCredential.username}`, async ({ home,navmenus, loginUser,registerUser})=>{
+        await home.visit();
+        await navmenus.verifyNavMenus();
+        await home.verifyHomeHeader();
+        await navmenus.clickNavSignUpLogin();
+        await registerUser.verifyNewUserSignUpVisibility();
+        await loginUser.enterLoginCredentials(loginFromAutomationExer.invalidCredential.email, loginFromAutomationExer.invalidCredential.password);
+        await loginUser.clickLoginButton();
+        await loginUser.verifyErrorInLogin();
     })
 });
