@@ -50,4 +50,7 @@ export class LoginUser{
     async clickLogoutButton(){
         await this.logoutButton.click();
     }
+    async verifyErrorInLogin(){
+        await expect(this.page.getByText('Your email or password is incorrect!')).toBeVisible();
+    }
 }
