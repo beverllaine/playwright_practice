@@ -1,4 +1,5 @@
 import { test } from '../fixtures/pom_fixture';
+import loginFromAutomationExer from '../test-data/loginAutomationExerciseCredential.json';
 
 test.describe('Test Suite Automatio Exercise', ()=>{
 
@@ -19,8 +20,6 @@ test.describe('Test Suite Automatio Exercise', ()=>{
         await registerUser.verifySuccessAccountCreated();
         await loginUser.clickContinueButton();
         await loginUser.verifySuccessLogin(uniqueSignupCredential.signupName);
-        //await registerUser.clickLoginDeleteButton();
-        //await registerUser.verifySuccessAccountDeleted();
         await loginUser.clickLogoutButton();
     });
 
@@ -36,5 +35,18 @@ test.describe('Test Suite Automatio Exercise', ()=>{
         await navmenus.clickDeleteButton();
         await loginUser.verifySuccessAccountDeleted();
         await loginUser.clickContinueButton()
+
+    });
+
+    test(`Login User - ${loginFromAutomationExer.validCredential.username}`, async ({ home,navmenus, loginUser, registerUser})=>{
+        await home.visit();
+        await navmenus.verifyNavMenus();
+        await home.verifyHomeHeader();
+        await navmenus.clickNavSignUpLogin();
+        await registerUser.verifyNewUserSignUpVisibility();
+        await loginUser.enterLoginCredentials(loginFromAutomationExer.validCredential.email, loginFromAutomationExer.validCredential.password);
+        await loginUser.clickLoginButton();
+        await loginUser.verifySuccessLogin(loginFromAutomationExer.validCredential.username);
+        await loginUser.clickLogoutButton();
     })
 });
