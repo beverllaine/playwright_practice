@@ -18,9 +18,10 @@ export class RegisterUser{
     readonly signupMobileNumber: Locator;
     readonly signupCreateAccountButton: Locator;
     readonly signupPassword: Locator;
-    readonly navSignUpLogin: Locator;
 
     readonly successNewUserSignup: Locator;
+    readonly errorExistingEmailAddress: Locator;
+
 
 
     constructor (page : Page){
@@ -42,7 +43,7 @@ export class RegisterUser{
         this.signupZipcode = page.locator('#zipcode');
         this.signupMobileNumber = page.getByRole('textbox', { name: 'Mobile Number *' })
         this.signupCreateAccountButton = page.getByRole('button', { name: 'Create Account' });
-
+        this.errorExistingEmailAddress = page.getByText('Email Address already exist!');
     }
 
 
@@ -68,18 +69,18 @@ export class RegisterUser{
         }
     }
 
-    async fillSignupDetails(){
-        await this.signupPassword.fill('DubeePassword')
-        await this.signupFirstName.fill('Dubee fname');
-        await this.signupLastName.fill('Dubee lname');
-        await this.signupCompany.fill('Dubee Company');
-        await this.signupAddress.fill('123 Dubee Address');
-        await this.signupAddress2.fill('456 Dubee Address');
-        await this.signupCountry.selectOption('Singapore');
-        await this.signupState.fill('NCR');
-        await this.signupCity.fill('Manila');
-        await this.signupZipcode.fill('1000');
-        await this.signupMobileNumber.fill('09123456789');
+    async fillSignupDetails( password: string, firstName: string, lastName: string, company: string, address: string, address2: string, country: string, state: string, city: string, zipcode: string, mobileNumber: string){
+        await this.signupPassword.fill(password);
+        await this.signupFirstName.fill(firstName);
+        await this.signupLastName.fill(lastName);
+        await this.signupCompany.fill(company);
+        await this.signupAddress.fill(address);
+        await this.signupAddress2.fill(address2);
+        await this.signupCountry.selectOption(country);
+        await this.signupState.fill(state);
+        await this.signupCity.fill(city);
+        await this.signupZipcode.fill(zipcode);
+        await this.signupMobileNumber.fill(mobileNumber);
     }
 
     async clickCreateAccountButton(){
@@ -91,4 +92,7 @@ export class RegisterUser{
         await expect(this.page).toHaveURL(/account_created/);
     }
  
+    async verifyEmailAddressAlreadyExist(){
+        await expect(this.errorExistingEmailAddress).toBeVisible();
+    }
 }

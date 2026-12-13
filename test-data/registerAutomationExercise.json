@@ -1,0 +1,13 @@
+{
+    "registerPassword":"DubeePassword",
+    "registerFirstName":"Dubee fname",
+    "registerLastName":"Dubee lname",
+    "registerCompany":"Dubee Company",
+    "registerAddress":"123 Dubee Address",
+    "registerAddress2":"456 Dubee Address",
+    "registerCountry":"Singapore",
+    "registerState":"NCR",
+    "registerCity":"Manila",
+    "registerZipcode":"1000",
+    "registerMobileNumber":"09123456789"
+}
