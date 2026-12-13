@@ -1,12 +1,11 @@
 import { test } from '../fixtures/sauce_demo_fixtures';
-//import loginData from '../test-data/loginDataWithRanStatus.json';
 import { readCSV } from '../utils/csvReader';
 
 
-test.describe('Login Tests', () => {
+test.describe('Login Tests',{tag:'@smoke'}, () => {
 
-    const loginData = readCSV('test-data/loginData.csv');
-    loginData.forEach((data:any) => {
+    const getCsvRecords = readCSV('test-data/loginData.csv');
+    getCsvRecords.forEach((data:any) => {
 
         if (data.run !== 'true') return;
 
