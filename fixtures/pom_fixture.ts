@@ -8,6 +8,7 @@ import { ShadowdomAdvanced } from '../page-objects/the_internet/shadowdom_advanc
 import { LoginUser } from '../page-objects/automation_exercise/login_user'
 import {Home} from '../page-objects/automation_exercise/home'
 import { NavMenus } from '../page-objects/automation_exercise/navmenus';
+import {ContactUs} from '../page-objects/automation_exercise/contact_us';
 
 
 type MyFixture ={
@@ -20,6 +21,7 @@ type MyFixture ={
     loginUser: LoginUser;
     home:Home;
     navmenus: NavMenus;
+    contactus: ContactUs
 };
 
 type MyWorkerFixture ={
@@ -62,6 +64,10 @@ export const test = base.extend<MyFixture,MyWorkerFixture >({
     navmenus : async({ page }, use)=>{
         const navmenus = new NavMenus(page);
         await use(navmenus);
+    },
+    contactus : async({ page }, use)=>{
+        const contactus = new ContactUs(page);
+        await use(contactus);
     },
     uniqueSignupCredential : [async({}, use )=>{
         const someDate = Date.now();
