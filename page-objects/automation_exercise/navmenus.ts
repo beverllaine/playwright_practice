@@ -17,7 +17,8 @@ export class NavMenus {
     constructor(page: Page) {
         this.page = page;
         this.navHome = page.getByRole('link', { name: /Home/i });
-        this.navProducts = page.getByRole('link', { name: /Products/i });
+        //this.navProducts = page.getByRole('link', { name: /Products/i });
+        this.navProducts  = page.locator('i.material-icons.card_travel');
         this.navCart = page.getByRole('link', { name: /Cart/i });
         this.navSignUpLogin = page.getByRole('link', { name: /Signup \/ Login/i });
         this.navTestCases = page.getByRole('link', { name: /Test Cases/i }).first();
@@ -41,11 +42,14 @@ export class NavMenus {
         await this.navSignUpLogin.click();
     }
 
-    async clickDeleteButton() {
+    async clickNavDelete() {
         await this.deleteAccountButton.click();
     }
 
-    async clickContactUsButton() {
+    async clickNavContactUs() {
         await this.navContactUs.click();
+    }
+    async clickNavProducts(){
+        await this.navProducts.click();
     }
 }
