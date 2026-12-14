@@ -9,6 +9,7 @@ import { LoginUser } from '../page-objects/automation_exercise/login_user'
 import {Home} from '../page-objects/automation_exercise/home'
 import { NavMenus } from '../page-objects/automation_exercise/navmenus';
 import {ContactUs} from '../page-objects/automation_exercise/contact_us';
+import { TestCases } from '../page-objects/automation_exercise/test_cases';
 
 
 type MyFixture ={
@@ -22,6 +23,7 @@ type MyFixture ={
     home:Home;
     navmenus: NavMenus;
     contactus: ContactUs
+    testcases: TestCases;
 };
 
 type MyWorkerFixture ={
@@ -68,6 +70,10 @@ export const test = base.extend<MyFixture,MyWorkerFixture >({
     contactus : async({ page }, use)=>{
         const contactus = new ContactUs(page);
         await use(contactus);
+    },
+    testcases : async({ page }, use)=>{
+        const testcases = new TestCases(page);
+        await use(testcases);
     },
     uniqueSignupCredential : [async({}, use )=>{
         const someDate = Date.now();

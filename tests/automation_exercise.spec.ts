@@ -8,7 +8,7 @@ test.describe('Test Suite Automation Exercise', () => {
     test.describe.configure({ mode: 'serial' });
 
     test('Register User', async ({ home, navmenus, loginUser, registerUser, uniqueSignupCredential }) => {
-        await home.visit();
+        await home.gotoAutomationExercisePage();
         await navmenus.verifyNavMenus();
         await home.verifyHomeCarousel();
         await navmenus.clickNavSignUpLogin();
@@ -31,7 +31,7 @@ test.describe('Test Suite Automation Exercise', () => {
     });
 
     test('Login User', async ({ home, navmenus, loginUser, registerUser, uniqueSignupCredential }) => {
-        await home.visit();
+        await home.gotoAutomationExercisePage();
         await navmenus.verifyNavMenus();
         await home.verifyHomeCarousel();
         await navmenus.clickNavSignUpLogin();
@@ -46,7 +46,7 @@ test.describe('Test Suite Automation Exercise', () => {
     });
 
     test(`Login User - ${loginFromAutomationExer.validCredential.username}`, async ({ home, navmenus, loginUser, registerUser }) => {
-        await home.visit();
+        await home.gotoAutomationExercisePage();
         await navmenus.verifyNavMenus();
         await home.verifyHomeCarousel();
         await navmenus.clickNavSignUpLogin();
@@ -58,7 +58,7 @@ test.describe('Test Suite Automation Exercise', () => {
     });
 
     test(`Login User - ${loginFromAutomationExer.invalidCredential.username}`, async ({ home, navmenus, loginUser, registerUser }) => {
-        await home.visit();
+        await home.gotoAutomationExercisePage();
         await navmenus.verifyNavMenus();
         await home.verifyHomeCarousel();
         await navmenus.clickNavSignUpLogin();
@@ -69,7 +69,7 @@ test.describe('Test Suite Automation Exercise', () => {
     });
 
     test('TC5: Register User with Existing Email', async ({ home, navmenus, registerUser, uniqueSignupCredential }) => {
-        await home.visit();
+        await home.gotoAutomationExercisePage();
         await navmenus.verifyNavMenus();
         await home.verifyHomeCarousel();
         await navmenus.clickNavSignUpLogin();
@@ -80,7 +80,7 @@ test.describe('Test Suite Automation Exercise', () => {
     });
 
     test('TC6: Contact Us Form', async ({ home, navmenus, contactus })=>{
-        await home.visit();
+        await home.gotoAutomationExercisePage();
         await navmenus.verifyNavMenus();
         await home.verifyHomeCarousel();
         await navmenus.clickContactUsButton();
@@ -93,5 +93,11 @@ test.describe('Test Suite Automation Exercise', () => {
         await contactus.clickContactusHomeButton();
         await home.verifyHomeCarousel();
     });
+     test('TC7:Verify Test Case Page',async({ home, testcases}) =>{
+        await home.gotoAutomationExercisePage();
+        await home.verifyHomeCarousel();
+        await home.clickCarouselTestCaseButton();
+        await testcases.verifyTestCasesPage();
+     });
 
 });
