@@ -2,6 +2,7 @@ import { test } from '../fixtures/pom_fixture';
 import loginFromAutomationExer from '../test-data/loginAutomationExerciseCredential.json';
 import registerUserData from '../test-data/registerAutomationExercise.json';
 import contactusData from '../test-data/contactUsDetails.json';
+import productDetails from '../test-data/productDetails.json';
 
 test.describe('Test Suite Automation Exercise', () => {
 
@@ -39,7 +40,7 @@ test.describe('Test Suite Automation Exercise', () => {
         await loginUser.enterLoginCredentials(uniqueSignupCredential.signupEmail, 'DubeePassword');
         await loginUser.clickLoginButton();
         await loginUser.verifySuccessLogin(uniqueSignupCredential.signupName);
-        await navmenus.clickDeleteButton();
+        await navmenus.clickNavDelete();
         await loginUser.verifySuccessAccountDeleted();
         await loginUser.clickContinueButton()
 
@@ -79,11 +80,11 @@ test.describe('Test Suite Automation Exercise', () => {
         await registerUser.verifyEmailAddressAlreadyExist();
     });
 
-    test('TC6: Contact Us Form', async ({ home, navmenus, contactus })=>{
+    test('TC6: Contact Us Form', async ({ home, navmenus, contactus }) => {
         await home.gotoAutomationExercisePage();
         await navmenus.verifyNavMenus();
         await home.verifyHomeCarousel();
-        await navmenus.clickContactUsButton();
+        await navmenus.clickNavContactUs();
         await contactus.verifyGetInTouchVisibility();
         await contactus.fillContactUsForm(contactusData.name, contactusData.email, contactusData.subject, contactusData.message);
         await contactus.clickUploadFileButton();
@@ -93,11 +94,22 @@ test.describe('Test Suite Automation Exercise', () => {
         await contactus.clickContactusHomeButton();
         await home.verifyHomeCarousel();
     });
-     test('TC7:Verify Test Case Page',async({ home, testcases}) =>{
+    test('TC7:Verify Test Case Page', async ({ home, testcases }) => {
         await home.gotoAutomationExercisePage();
         await home.verifyHomeCarousel();
         await home.clickCarouselTestCaseButton();
         await testcases.verifyTestCasesPage();
-     });
-
+    });
+    test('TC8: Verify All Products and Product Details Page',async({ home,navmenus, productspage})=>{
+        await home.gotoAutomationExercisePage();
+        await home.verifyHomeCarousel();
+        await navmenus.clickNavProducts();
+        await productspage.verifyProductsPage();
+        await productspage.selectProductItem();
+        await productspage.verifyProductDetailsPage();
+        await productspage.verifyProductInformation(productDetails.name,
+            productDetails.category, productDetails.amount,
+            productDetails.availability,productDetails.condition,
+            productDetails.brand);
+    })
 });
