@@ -18,6 +18,7 @@ export class ProductsPage {
     readonly resultProductName: Locator;
     readonly resultProductPrice: Locator;
 
+
     constructor(page: Page) {
         this.page = page;
         this.productSaleImage = page.locator('img#sale_image');
