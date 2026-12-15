@@ -40,7 +40,6 @@ export class ProductsPage {
     }
 
     async verifyProductsPage() {
-        this.closeRandomAds();
         const productElements = [this.productSaleImage, this.productAllItems, this.selectItem, this.searchBox];
         for (const item of productElements) {
             await expect(item).toBeVisible();

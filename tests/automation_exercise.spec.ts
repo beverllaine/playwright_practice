@@ -94,10 +94,11 @@ test.describe('Test Suite Automation Exercise', () => {
         await contactus.clickContactusHomeButton();
         await home.verifyHomeCarousel();
     });
-    test('TC7:Verify Test Case Page', async ({ home, testcases }) => {
+    test('TC7:Verify Test Case Page', async ({ home, testcases, productspage }) => {
         await home.gotoAutomationExercisePage();
         await home.verifyHomeCarousel();
         await home.clickCarouselTestCaseButton();
+        await productspage.closeRandomAds();
         await testcases.verifyTestCasesPage();
     });
     test('TC8: Verify All Products and Product Details Page',async({ home,navmenus, productspage})=>{
@@ -116,6 +117,7 @@ test.describe('Test Suite Automation Exercise', () => {
         await home.gotoAutomationExercisePage();
         await home.verifyHomeCarousel();
         await navmenus.clickNavProducts();
+        await productspage.closeRandomAds();
         await productspage.verifyProductsPage();
         await productspage.searchProduct(productDetails.name);
         await productspage.verifySingleProductResult(productDetails.name,productDetails.amount);
@@ -126,4 +128,13 @@ test.describe('Test Suite Automation Exercise', () => {
         await home.submitSubcription(loginFromAutomationExer.validCredential.email);
         await home.verifySuccessSubscription();
     });
+    test('TC11: Verify Subscription in Cart page', async ({ home, navmenus, productspage, cartspage }) => {
+        await home.gotoAutomationExercisePage();
+        await home.verifyHomeCarousel();
+        await navmenus.clickNavCarts();
+        await productspage.closeRandomAds();
+        await cartspage.verifyCartPage();
+        await home.submitSubcription(loginFromAutomationExer.validCredential.email);
+        await home.verifySuccessSubscription();
+    })
 });

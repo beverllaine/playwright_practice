@@ -1,4 +1,5 @@
 import {expect, Page, Locator} from '@playwright/test';
+import { ProductsPage } from './products';
 
 export class TestCases{
     readonly page : Page;
@@ -11,7 +12,7 @@ export class TestCases{
     }
 
     async verifyTestCasesPage(){
-        await expect(this.page).toHaveURL(/.*\/test_cases/);
+        await expect(this.page).toHaveURL(/\/test_cases/);
         
         await expect(this.testCasesTitle).toBeVisible();
     }
