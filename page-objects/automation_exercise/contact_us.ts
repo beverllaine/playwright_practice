@@ -23,7 +23,7 @@ export class ContactUs{
         this.contactusMessage = page.getByRole('textbox', { name: 'Your Message Here' });
         this.contactusChooseFile = page.locator('input[name="upload_file"]');
         this.contactusSubmit = page.getByRole('button', { name: 'Submit' });
-        this.successMessageAfterSubmit = page.locator("div[class='status alert alert-success']");
+        this.successMessageAfterSubmit = page.locator("xpath=//*[contains(text(),'Success! Your details have been submitted successfully.')]").first();
         this.contactusHomeButton = page.locator("a[class='btn btn-success']");
 
     }

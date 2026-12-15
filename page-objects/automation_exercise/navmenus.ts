@@ -16,18 +16,17 @@ export class NavMenus {
 
     constructor(page: Page) {
         this.page = page;
-        this.navHome = page.getByRole('link', { name: /Home/i });
-        //this.navProducts = page.getByRole('link', { name: /Products/i });
-        this.navProducts  = page.locator('i.material-icons.card_travel');
-        this.navCart = page.getByRole('link', { name: /Cart/i });
-        this.navSignUpLogin = page.getByRole('link', { name: /Signup \/ Login/i });
-        this.navTestCases = page.getByRole('link', { name: /Test Cases/i }).first();
-        this.navApiTesting = page.getByRole('link', { name: /API Testing/i }).first();
-        this.navVideoTutorials = page.getByRole('link', { name: /Video Tutorials/i });
-        this.navContactUs = page.getByRole('link', { name: /Contact Us/i });
+        this.navHome = page.locator("xpath=//*[contains(text(), 'Home')]");
+        this.navProducts  = page.locator("xpath=//*[contains(text(), 'Products')]");
+        this.navCart = page.locator("xpath=//*[contains(text(),'Cart')]").first();
+        this.navSignUpLogin = page.locator("xpath=//*[contains(text(), 'Signup / Login')]");
+        this.navTestCases = page.locator("xpath=//*[@class='carousel-inner']//button[contains(text(),'Test Cases')]").first();
+        this.navApiTesting = page.locator("xpath=//*[contains(text(), 'API Testing')]").first();
+        this.navVideoTutorials = page.locator("xpath=//*[contains(text(), 'Video Tutorials')]");
+        this.navContactUs = page.locator("xpath=//*[contains(text(), 'Contact us')]");
 
-        this.logoutButton = page.getByRole('link', { name: /Logout/i })
-        this.deleteAccountButton = page.getByRole('link', { name: /Delete Account/i });
+        this.logoutButton = page.locator("xpath=//*[contains(text(), 'Logout')]");
+        this.deleteAccountButton = page.locator("xpath=//*[contains(text(), 'Delete Account')]");
 
     }
 
