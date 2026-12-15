@@ -3,6 +3,7 @@ import loginFromAutomationExer from '../test-data/loginAutomationExerciseCredent
 import registerUserData from '../test-data/registerAutomationExercise.json';
 import contactusData from '../test-data/contactUsDetails.json';
 import productDetails from '../test-data/productDetails.json';
+import addedProductsInCart from '../test-data/addedProductsInCart.json';
 
 test.describe('Test Suite Automation Exercise', () => {
 
@@ -101,7 +102,7 @@ test.describe('Test Suite Automation Exercise', () => {
         await productspage.closeRandomAds();
         await testcases.verifyTestCasesPage();
     });
-    test('TC8: Verify All Products and Product Details Page',async({ home,navmenus, productspage})=>{
+    test('TC8: Verify All Products and Product Details Page', async ({ home, navmenus, productspage }) => {
         await home.gotoAutomationExercisePage();
         await home.verifyHomeCarousel();
         await navmenus.clickNavProducts();
@@ -110,19 +111,19 @@ test.describe('Test Suite Automation Exercise', () => {
         await productspage.verifyProductDetailsPage();
         await productspage.verifyProductInformation(productDetails.name,
             productDetails.category, productDetails.amount,
-            productDetails.availability,productDetails.condition,
+            productDetails.availability, productDetails.condition,
             productDetails.brand);
     });
-    test('TC9:Search Product',async({ home, navmenus,productspage})=>{
+    test('TC9:Search Product', async ({ home, navmenus, productspage }) => {
         await home.gotoAutomationExercisePage();
         await home.verifyHomeCarousel();
         await navmenus.clickNavProducts();
         await productspage.closeRandomAds();
         await productspage.verifyProductsPage();
         await productspage.searchProduct(productDetails.name);
-        await productspage.verifySingleProductResult(productDetails.name,productDetails.amount);
+        await productspage.verifySingleProductResult(productDetails.name, productDetails.amount);
     });
-    test('TC10: Verify Subscription in home page',async({ home}) => {
+    test('TC10: Verify Subscription in home page', async ({ home }) => {
         await home.gotoAutomationExercisePage();
         await home.verifyHomeCarousel();
         await home.submitSubcription(loginFromAutomationExer.validCredential.email);
@@ -136,5 +137,19 @@ test.describe('Test Suite Automation Exercise', () => {
         await cartspage.verifyCartPage();
         await home.submitSubcription(loginFromAutomationExer.validCredential.email);
         await home.verifySuccessSubscription();
-    })
+    });
+    test('TC12:Add Products in Cart', async ({ home, navmenus, productspage , cartspage}) => {
+        
+        await home.gotoAutomationExercisePage();
+        await home.verifyHomeCarousel();
+        await navmenus.clickNavProducts();
+        await productspage.closeRandomAds();
+        await productspage.verifyProductsPage();
+        await productspage.addFirstProductToCart();
+        await productspage.addSecondProductToCart();
+        
+        for(const data of addedProductsInCart ){
+            await cartspage.verifyBothProductsInCart(data.index, data.price,data.quantity,data.total);
+        };
+    });
 });

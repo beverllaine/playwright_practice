@@ -17,6 +17,12 @@ export class ProductsPage {
     readonly searchButton: Locator;
     readonly resultProductName: Locator;
     readonly resultProductPrice: Locator;
+    readonly firstProduct: Locator;
+    readonly dropdownAddToCartButton1: Locator;
+    readonly secondProduct: Locator;
+    readonly dropdownAddToCartButton2: Locator;
+    readonly continueShoppingButton: Locator;
+    readonly viewCartButton: Locator;
 
 
     constructor(page: Page) {
@@ -31,11 +37,19 @@ export class ProductsPage {
         this.productAvailability = page.locator("xpath=(//*[@class='product-information']//p)[2]");
         this.productCondition = page.locator("xpath=(//*[@class='product-information']//p)[3]");
         this.productBrand = page.locator("xpath=(//*[@class='product-information']//p)[4]");
-        this.closeAd= page.locator('iframe[name="aswift_3"]').contentFrame().getByRole('button', { name: 'Close ad' });
+        this.closeAd = page.locator('iframe[name="aswift_3"]').contentFrame().getByRole('button', { name: 'Close ad' });
         this.searchBox = page.locator("xpath=//*[@id='search_product']");
         this.searchButton = page.locator("//*[@id='submit_search']");
         this.resultProductName = page.locator("(//*[@class='single-products']//p)[1]");
         this.resultProductPrice = page.locator("(//*[@class='single-products']//h2)[1]");
+
+        this.firstProduct = page.locator("xpath=(//*[@class='single-products'])[1]");
+        this.dropdownAddToCartButton1 = page.locator("xpath=(//*[@class='single-products']//a)[2]");
+
+        this.secondProduct = page.locator("xpath=(//*[@class='single-products'])[2]");
+        this.dropdownAddToCartButton2 = page.locator("xpath=(//*[@class='single-products']//a)[5]");
+        this.continueShoppingButton = page.locator("xpath=//*[@id='cartModal']//button[contains(text(), 'Continue Shopping')]");
+        this.viewCartButton = page.locator("xpath=//*[@id='cartModal']//u[contains(text(), 'View Cart')]");
 
     }
 
@@ -62,17 +76,38 @@ export class ProductsPage {
         await expect(this.productBrand).toContainText(brand);
     }
     async closeRandomAds() {
-        if(await this.closeAd.isVisible()){
+        if (await this.closeAd.isVisible()) {
             await this.closeAd.click();
         }
     }
-    async searchProduct(name: string){
+    async searchProduct(name: string) {
         await this.searchBox.fill(name);
         await this.searchButton.click();
     }
-    async verifySingleProductResult(name: string , price: string){
+    async verifySingleProductResult(name: string, price: string) {
         await expect(this.resultProductName).toContainText(name);
         await expect(this.resultProductPrice).toContainText(price);
+    }
+    async addFirstProductToCart(){
+        await this.firstProduct.hover();
+        await expect(this.dropdownAddToCartButton1).toBeVisible();
+
+        await this.dropdownAddToCartButton1.click();
+
+        await expect(this.continueShoppingButton).toBeVisible();
+        await expect(this.viewCartButton).toBeVisible();
+        await this.continueShoppingButton.click();
+        await expect(this.viewCartButton).toBeHidden();
+    }
+    async addSecondProductToCart(){
+        await this.secondProduct.hover();
+        await expect(this.dropdownAddToCartButton2).toBeVisible();
+
+        await this.dropdownAddToCartButton2.click();
+        
+        await expect(this.continueShoppingButton).toBeVisible();
+        await expect(this.viewCartButton).toBeVisible();
+        await this.viewCartButton.click();
     }
 
 }
