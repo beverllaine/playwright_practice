@@ -58,7 +58,6 @@ export class ContactUs{
             console.log(`Dialog message: ${dialog.message()}`);
             await dialog.accept();
         })
-        await this.contactusSubmit.click();
     }
 
     async verifySuccessMessage(){
