@@ -111,5 +111,14 @@ test.describe('Test Suite Automation Exercise', () => {
             productDetails.category, productDetails.amount,
             productDetails.availability,productDetails.condition,
             productDetails.brand);
+    });
+    test('TC9:Search Product',async({ home, navmenus,productspage})=>{
+        await home.gotoAutomationExercisePage();
+        await home.verifyHomeCarousel();
+        await navmenus.clickNavProducts();
+        await productspage.verifyProductsPage();
+        await productspage.searchProduct(productDetails.name);
+        await productspage.verifySingleProductResult(productDetails.name,productDetails.amount);
+
     })
 });

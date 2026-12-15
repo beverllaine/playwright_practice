@@ -13,6 +13,10 @@ export class ProductsPage {
     readonly productCondition: Locator;
     readonly productBrand: Locator;
     readonly closeAd: Locator;
+    readonly searchBox: Locator;
+    readonly searchButton: Locator;
+    readonly resultProductName: Locator;
+    readonly resultProductPrice: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -27,17 +31,20 @@ export class ProductsPage {
         this.productCondition = page.locator("xpath=(//*[@class='product-information']//p)[3]");
         this.productBrand = page.locator("xpath=(//*[@class='product-information']//p)[4]");
         this.closeAd= page.locator('iframe[name="aswift_3"]').contentFrame().getByRole('button', { name: 'Close ad' });
+        this.searchBox = page.locator("xpath=//*[@id='search_product']");
+        this.searchButton = page.locator("//*[@id='submit_search']");
+        this.resultProductName = page.locator("(//*[@class='single-products']//p)[1]");
+        this.resultProductPrice = page.locator("(//*[@class='single-products']//h2)[1]");
 
     }
 
     async verifyProductsPage() {
         this.closeRandomAds();
-        const productElements = [this.productSaleImage, this.productAllItems, this.selectItem];
-
-        await expect(this.page).toHaveURL(/\/products/);
+        const productElements = [this.productSaleImage, this.productAllItems, this.selectItem, this.searchBox];
         for (const item of productElements) {
             await expect(item).toBeVisible();
         }
+        await expect(this.page).toHaveURL(/\/products/);
     }
 
     async selectProductItem() {
@@ -58,6 +65,14 @@ export class ProductsPage {
         if(await this.closeAd.isVisible()){
             await this.closeAd.click();
         }
+    }
+    async searchProduct(name: string){
+        await this.searchBox.fill(name);
+        await this.searchButton.click();
+    }
+    async verifySingleProductResult(name: string , price: string){
+        await expect(this.resultProductName).toContainText(name);
+        await expect(this.resultProductPrice).toContainText(price);
     }
 
 }
