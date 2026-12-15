@@ -91,6 +91,7 @@ test.describe('Test Suite Automation Exercise', () => {
         await contactus.clickUploadFileButton();
         await contactus.clickSubmitButton();
         await contactus.pressOKInDialogAlert();
+        await contactus.clickSubmitButton();
         await contactus.verifySuccessMessage();
         await contactus.clickContactusHomeButton();
         await home.verifyHomeCarousel();
@@ -106,6 +107,7 @@ test.describe('Test Suite Automation Exercise', () => {
         await home.gotoAutomationExercisePage();
         await home.verifyHomeCarousel();
         await navmenus.clickNavProducts();
+        await productspage.closeRandomAds();
         await productspage.verifyProductsPage();
         await productspage.selectProductItem();
         await productspage.verifyProductDetailsPage();
@@ -147,7 +149,7 @@ test.describe('Test Suite Automation Exercise', () => {
         await productspage.verifyProductsPage();
         await productspage.addFirstProductToCart();
         await productspage.addSecondProductToCart();
-        
+
         for(const data of addedProductsInCart ){
             await cartspage.verifyBothProductsInCart(data.index, data.price,data.quantity,data.total);
         };
