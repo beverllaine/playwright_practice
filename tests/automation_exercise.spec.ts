@@ -119,6 +119,11 @@ test.describe('Test Suite Automation Exercise', () => {
         await productspage.verifyProductsPage();
         await productspage.searchProduct(productDetails.name);
         await productspage.verifySingleProductResult(productDetails.name,productDetails.amount);
-
-    })
+    });
+    test('TC10: Verify Subscription in home page',async({ home}) => {
+        await home.gotoAutomationExercisePage();
+        await home.verifyHomeCarousel();
+        await home.submitSubcription(loginFromAutomationExer.validCredential.email);
+        await home.verifySuccessSubscription();
+    });
 });

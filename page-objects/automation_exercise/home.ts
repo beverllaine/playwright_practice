@@ -1,27 +1,45 @@
-import {expect, Page, Locator} from '@playwright/test';
+import { expect, Page, Locator } from '@playwright/test';
 
-export class Home{
-    readonly page : Page;
+export class Home {
+    readonly page: Page;
     readonly homeCarousel: Locator;
     readonly carouselTestCaseButton: Locator;
+    readonly subscriptionFooter: Locator;
+    readonly subscriptionEmail: Locator;
+    readonly subscriptionArrow: Locator;
+    readonly subscriptionSucessMessage: Locator;
 
 
-    constructor(page :Page){
-        this.page= page;
+    constructor(page: Page) {
+        this.page = page;
         this.homeCarousel = page.locator('div[id="slider-carousel"]');
         this.carouselTestCaseButton = page.locator('button.btn.btn-success').first();
+        this.subscriptionFooter = page.locator("//*[@id='footer']//h2");
+        this.subscriptionEmail = page.locator("//*[@id='susbscribe_email']");
+        this.subscriptionArrow = page.locator("//*[@id='susbscribe_email']/following-sibling::button");
+        this.subscriptionSucessMessage = page.getByText('You have been successfully subscribed');
     }
 
-    async gotoAutomationExercisePage(){
+    async gotoAutomationExercisePage() {
         await this.page.goto('http://automationexercise.com');
     }
 
-    async verifyHomeCarousel(){
+    async verifyHomeCarousel() {
         await expect(this.page).toHaveTitle('Automation Exercise');
         await expect(this.homeCarousel).toBeVisible();
         await expect(this.carouselTestCaseButton).toBeVisible();
     }
-    async clickCarouselTestCaseButton(){
+    async clickCarouselTestCaseButton() {
         await this.carouselTestCaseButton.click();
     }
+
+    async submitSubcription(email: string) {
+        await this.subscriptionFooter.scrollIntoViewIfNeeded();
+        await this.subscriptionEmail.fill(email);
+        await this.subscriptionArrow.click();
+    }
+    async verifySuccessSubscription(){
+        await expect(this.subscriptionSucessMessage).toBeVisible();
+    }
+
 }
