@@ -51,4 +51,7 @@ export class NavMenus {
     async clickNavProducts(){
         await this.navProducts.click();
     }
+    async clickNavCarts(){
+        await this.navCart.click();
+    }
 }

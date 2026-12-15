@@ -128,4 +128,13 @@ test.describe('Test Suite Automation Exercise', () => {
         await home.submitSubcription(loginFromAutomationExer.validCredential.email);
         await home.verifySuccessSubscription();
     });
+    test('TC11: Verify Subscription in Cart page', async ({ home, navmenus, productspage, cartspage }) => {
+        await home.gotoAutomationExercisePage();
+        await home.verifyHomeCarousel();
+        await navmenus.clickNavCarts();
+        await productspage.closeRandomAds();
+        await cartspage.verifyCartPage();
+        await home.submitSubcription(loginFromAutomationExer.validCredential.email);
+        await home.verifySuccessSubscription();
+    })
 });

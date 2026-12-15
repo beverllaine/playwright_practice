@@ -11,6 +11,7 @@ import { NavMenus } from '../page-objects/automation_exercise/navmenus';
 import {ContactUs} from '../page-objects/automation_exercise/contact_us';
 import { TestCases } from '../page-objects/automation_exercise/test_cases';
 import { ProductsPage } from '../page-objects/automation_exercise/products';
+import { CartsPage} from '../page-objects/automation_exercise/cart.ts';
 
 
 type MyFixture ={
@@ -26,6 +27,7 @@ type MyFixture ={
     contactus: ContactUs
     testcases: TestCases;
     productspage: ProductsPage;
+    cartspage: CartsPage;
 };
 
 type MyWorkerFixture ={
@@ -80,6 +82,10 @@ export const test = base.extend<MyFixture,MyWorkerFixture >({
     productspage : async({ page }, use)=>{
         const productspage= new ProductsPage(page);
         await use(productspage);
+    },
+    cartspage : async({ page }, use) => {
+        const cartspage = new CartsPage(page);
+        await use(cartspage);
     },
     uniqueSignupCredential : [async({}, use )=>{
         const someDate = Date.now();
