@@ -154,4 +154,16 @@ test.describe('Test Suite Automation Exercise', () => {
             await cartspage.verifyBothProductsInCart(data.index, data.price,data.quantity,data.total);
         };
     });
+
+    test('TC13: Verify Product quantity in Cart', async ({ home, productspage, cartspage }) => {
+        await home.gotoAutomationExercisePage();
+        await home.verifyHomeCarousel();
+        await home.clickFirstProductViewLink();
+        await productspage.verifyProductDetailsPage();
+        await productspage.setProductQuantity('4');
+        await productspage.addProductToCartFromDetails();
+        await productspage.clickViewCartButton();
+        await cartspage.verifyProductQuantity('4');
+    });
+
 });

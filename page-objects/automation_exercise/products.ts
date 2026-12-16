@@ -23,6 +23,8 @@ export class ProductsPage {
     readonly dropdownAddToCartButton2: Locator;
     readonly continueShoppingButton: Locator;
     readonly viewCartButton: Locator;
+    readonly productQuantity: Locator;
+    readonly productDetailAddToCartButton: Locator;
 
 
     constructor(page: Page) {
@@ -50,6 +52,8 @@ export class ProductsPage {
         this.dropdownAddToCartButton2 = page.locator("xpath=(//*[@class='single-products']//a)[5]");
         this.continueShoppingButton = page.locator("xpath=//*[@id='cartModal']//button[contains(text(), 'Continue Shopping')]");
         this.viewCartButton = page.locator("xpath=//*[@id='cartModal']//u[contains(text(), 'View Cart')]");
+        this.productQuantity = page.locator('#quantity');
+        this.productDetailAddToCartButton = page.locator('button.cart');
 
     }
 
@@ -65,7 +69,7 @@ export class ProductsPage {
         await this.selectItem.click();
     }
     async verifyProductDetailsPage() {
-        await expect(this.page).toHaveURL(/\/product_details\/12$/);
+        await expect(this.page).toHaveURL(/\/product_details\/\d+$/);
     }
     async verifyProductInformation(name: string, category: string, price: string, availability: string, condition: string, brand: string) {
         await expect(this.productName).toContainText(name);
@@ -107,6 +111,17 @@ export class ProductsPage {
         
         await expect(this.continueShoppingButton).toBeVisible();
         await expect(this.viewCartButton).toBeVisible();
+        await this.viewCartButton.click();
+    }
+
+    async setProductQuantity(quantity: string) {
+        await this.productQuantity.fill(quantity);
+    }
+    async addProductToCartFromDetails() {
+        await this.productDetailAddToCartButton.click();
+        await expect(this.viewCartButton).toBeVisible();
+    }
+    async clickViewCartButton() {
         await this.viewCartButton.click();
     }
 

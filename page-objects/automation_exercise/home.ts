@@ -8,6 +8,7 @@ export class Home {
     readonly subscriptionEmail: Locator;
     readonly subscriptionArrow: Locator;
     readonly subscriptionSucessMessage: Locator;
+    readonly firstProductViewLink: Locator;
 
 
     constructor(page: Page) {
@@ -18,6 +19,7 @@ export class Home {
         this.subscriptionEmail = page.locator("//*[@id='susbscribe_email']");
         this.subscriptionArrow = page.locator("//*[@id='susbscribe_email']/following-sibling::button");
         this.subscriptionSucessMessage = page.getByText('You have been successfully subscribed');
+        this.firstProductViewLink = page.getByRole('link', { name: 'View Product' }).first();
     }
 
     async gotoAutomationExercisePage() {
@@ -31,6 +33,10 @@ export class Home {
     }
     async clickCarouselTestCaseButton() {
         await this.carouselTestCaseButton.click();
+    }
+
+    async clickFirstProductViewLink() {
+        await this.firstProductViewLink.click();
     }
 
     async submitSubcription(email: string) {

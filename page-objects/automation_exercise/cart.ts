@@ -23,4 +23,10 @@ export class CartsPage{
         await expect(this.page.locator(`xpath=((//*[@id='cart_info']//tr)[${index}]//td)[4]//button`)).toContainText(quantity);
         await expect(this.page.locator(`xpath=((//*[@id='cart_info']//tr)[${index}]//td)[5]//p`)).toContainText(total);
     }
+    async verifyProductQuantity(quantity: string) {
+        await expect(this.page).toHaveURL(/\/view_cart/);
+        const productRows = this.page.locator("#cart_info tr[id^='product-']");
+        await expect(productRows).toHaveCount(1);
+        await expect(productRows.first().locator('td').nth(3).locator('button')).toHaveText(quantity);
+    }
 }
